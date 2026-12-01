@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f766e">
+<meta name="color-scheme" content="light dark">
+<title>Billete · presupuesto a dos años</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top"><h1>Billete</h1><span id="sub" class="muted"></span></header>
+<main id="view" tabindex="-1"></main>
+<nav class="tabs" id="tabs" aria-label="Secciones">
+  <button data-tab="resumen">Resumen</button>
+  <button data-tab="presupuesto">Presupuesto</button>
+  <button data-tab="deudas">Deudas</button>
+  <button data-tab="simular">Simular</button>
+  <button data-tab="ajustes">Ajustes</button>
+</nav>
+<dialog id="dlg"></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
