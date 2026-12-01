@@ -226,7 +226,7 @@ function viewAjustes() {
     ${fld('Sueldo base mensual (miles)', 'settings.baseSalary', s.baseSalary)}
     ${fld('Descuentos de nómina (%)', 'settings.deductionPct', s.deductionPct)}
     ${fld('Primer mes', 'settings.startMonth', s.startMonth, 'month')}
-    ${fld('Cantidad de meses', 'settings.months', s.months)}
+    ${fld('Meses a proyectar (1 a 120)', 'settings.months', s.months)}
     ${fld('Ahorro inicial (miles)', 'settings.savingsStart', s.savingsStart)}
     <label class="f">Aumentos de sueldo (desde el mes indicado)</label>${raises}<button class="link" data-addraise>+ agregar aumento</button></section>
   <section class="card"><h2>Prestaciones (saldos iniciales)</h2>
@@ -349,7 +349,7 @@ document.addEventListener('change', async e => {
     if (el.dataset.type === 'month') { if (!v) return; }
     else { v = parseNum(v); if (Number.isNaN(v)) return toast('Número inválido'); v = v ?? 0; }
     setPath(el.dataset.path, v);
-    if (el.dataset.path === 'settings.months') { v = Math.max(1, Math.min(60, Math.round(v))); data.settings.months = v; normalize(data); sim.from = 0; sim.end = ''; }
+    if (el.dataset.path === 'settings.months') { v = Math.max(1, Math.min(120, Math.round(v))); data.settings.months = v; normalize(data); sim.from = 0; sim.end = ''; }
     return commit();
   }
   if (el.dataset.list) { const [k, i, f] = el.dataset.list.split(':'); data.lists[k][i][f] = f === 'amount' ? (parseNum(el.value) || 0) : el.value; return commit(); }

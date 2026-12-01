@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="{{lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}}</title>
+<meta name="description" content="{{desc}}">
+<meta name="theme-color" content="#0f766e">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="{{og_title}}">
+<meta property="og:description" content="{{og_desc}}">
+<meta property="og:locale" content="{{locale}}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{url}}">
+<meta property="og:image" content="https://fsoftt.github.io/billete/{{og}}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="{{url}}">
+{{hreflangs}}
+<link rel="icon" href="{{R}}app/icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{{R}}app/icons/icon-192.png">
+<style>
+{{css}}</style>
+</head>
+<body>
+<nav class="top" aria-label="{{nav_label}}">
+  <div class="wrap">
+    <a class="logo" href="{{R}}{{dir}}"><img src="{{R}}app/icons/icon-192.png" alt="" width="30" height="30">Billete</a>
+    <ul>
+      <li><a href="#funciones">{{nav_feat}}</a></li>
+      <li><a href="#privacidad">{{nav_priv}}</a></li>
+      <li><a href="#empezar">{{nav_start}}</a></li>
+      <li><a href="#instalar">{{nav_install}}</a></li>
+    </ul>
+    {{langs}}
+    <a class="btn primary" href="{{R}}app/">{{open_app}}</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">{{eyebrow_hero}}</span>
+      <h1>{{h1}}</h1>
+      <p class="lead">{{lead}}</p>
+      <div class="cta">
+        <a class="btn primary" href="{{R}}app/">{{cta_open}}</a>
+        <a class="btn" href="#instalar">{{cta_install}}</a>
+      </div>
+      <ul class="chips" aria-label="{{chips_label}}">
+        <li>{{chip1}}</li><li>{{chip2}}</li><li>{{chip3}}</li><li>{{chip4}}</li>
+      </ul>
+    </div>
+    <div><div class="phone tilt"><img src="{{R}}assets/shot-resumen.webp" alt="{{alt_hero}}" width="780" height="1560" fetchpriority="high"></div></div>
+  </div>
+</header>
+
+<section id="funciones">
+  <div class="wrap">
+    <span class="eyebrow">{{f_eyebrow}}</span>
+    <h2>{{f_h2}}</h2>
+    <p class="sub">{{f_sub}}</p>
+    <div class="features">
+      <article class="feat"><div class="ic" aria-hidden="true">📅</div><h3>{{f1t}}</h3><p>{{f1p}}</p></article>
+      <article class="feat"><div class="ic" aria-hidden="true">🚦</div><h3>{{f2t}}</h3><p>{{f2p}}</p></article>
+      <article class="feat"><div class="ic" aria-hidden="true">📉</div><h3>{{f3t}}</h3><p>{{f3p}}</p></article>
+      <article class="feat"><div class="ic" aria-hidden="true">🧪</div><h3>{{f4t}}</h3><p>{{f4p}}</p></article>
+      <article class="feat"><div class="ic" aria-hidden="true">🧾</div><h3>{{f5t}}</h3><p>{{f5p}}</p></article>
+      <article class="feat"><div class="ic" aria-hidden="true">📥</div><h3>{{f6t}}</h3><p>{{f6p}}</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="galeria">
+  <div class="wrap">
+    <span class="eyebrow">{{g_eyebrow}}</span>
+    <h2 id="galeria">{{g_h2}}</h2>
+  </div>
+  <div class="wrap">
+    <div class="gallery" role="list" tabindex="0" aria-label="{{g_label}}">
+      <figure class="shot" role="listitem"><div class="phone"><img src="{{R}}assets/shot-graficas.webp" alt="{{g1a}}" width="780" height="1560" loading="lazy"></div><figcaption>{{g1c}}<span>{{g1s}}</span></figcaption></figure>
+      <figure class="shot" role="listitem"><div class="phone"><img src="{{R}}assets/shot-presupuesto.webp" alt="{{g2a}}" width="780" height="1560" loading="lazy"></div><figcaption>{{g2c}}<span>{{g2s}}</span></figcaption></figure>
+      <figure class="shot" role="listitem"><div class="phone"><img src="{{R}}assets/shot-deudas.webp" alt="{{g3a}}" width="780" height="1560" loading="lazy"></div><figcaption>{{g3c}}<span>{{g3s}}</span></figcaption></figure>
+      <figure class="shot" role="listitem"><div class="phone"><img src="{{R}}assets/shot-simular.webp" alt="{{g4a}}" width="780" height="1560" loading="lazy"></div><figcaption>{{g4c}}<span>{{g4s}}</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="privacidad">
+  <div class="wrap two">
+    <div>
+      <span class="eyebrow">{{p_eyebrow}}</span>
+      <h2>{{p_h2}}</h2>
+      <p class="sub" style="margin-bottom:0">{{p_sub}}</p>
+    </div>
+    <ul class="checks">
+      <li><b>✓</b><span>{{p1}}</span></li>
+      <li><b>✓</b><span>{{p2}}</span></li>
+      <li><b>✓</b><span>{{p3}}</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="empezar" class="band">
+  <div class="wrap">
+    <span class="eyebrow">{{s_eyebrow}}</span>
+    <h2>{{s_h2}}</h2>
+    <p class="sub">{{s_sub}}</p>
+    <ol class="steps">
+      <li><h3>{{s1t}}</h3><p>{{s1p}}</p></li>
+      <li><h3>{{s2t}}</h3><p>{{s2p}}</p></li>
+      <li><h3>{{s3t}}</h3><p>{{s3p}}</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="instalar">
+  <div class="wrap">
+    <span class="eyebrow">{{i_eyebrow}}</span>
+    <h2>{{i_h2}}</h2>
+    <p class="sub">{{i_sub}}</p>
+    <div class="install">
+      <div><h3>{{i1t}}</h3><p>{{i1p}}</p></div>
+      <div><h3>{{i2t}}</h3><p>{{i2p}}</p></div>
+      <div><h3>{{i3t}}</h3><p>{{i3p}}</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap" style="max-width:760px">
+    <span class="eyebrow">{{q_eyebrow}}</span>
+    <h2>{{q_h2}}</h2>
+    <details><summary>{{q1}}</summary><p>{{a1}}</p></details>
+    <details><summary>{{q2}}</summary><p>{{a2}}</p></details>
+    <details><summary>{{q3}}</summary><p>{{a3}}</p></details>
+    <details><summary>{{q4}}</summary><p>{{a4}}</p></details>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2>{{n_h2}}</h2>
+    <p class="sub" style="margin-inline:auto">{{n_sub}}</p>
+    <div class="cta"><a class="btn primary" href="{{R}}app/">{{cta_open}}</a></div>
+    <p class="note">{{note_app}}</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>{{made_by}} <a href="https://fsoftt.github.io/">fsoftt</a></span>
+    <span><a href="https://fsoftt.github.io/#projects">{{more}}</a> · <a href="https://github.com/fsoftt/billete">{{code}}</a></span>
+  </div>
+</footer>
+</body>
+</html>

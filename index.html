@@ -3,17 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Billete · tu presupuesto a dos años, en el celular</title>
-<meta name="description" content="Billete proyecta tus ingresos, gastos, deudas y ahorro mes a mes durante dos años. Se instala como app, funciona sin conexión y tus datos no salen de tu dispositivo.">
+<title>Billete · tu presupuesto proyectado, en el celular</title>
+<meta name="description" content="Billete proyecta tus ingresos, gastos, deudas y ahorro mes a mes durante el tiempo que elijas. Se instala como app, funciona sin conexión y tus datos no salen de tu dispositivo.">
 <meta name="theme-color" content="#0f766e">
 <meta name="color-scheme" content="light dark">
-<meta property="og:title" content="Billete · presupuesto a dos años">
+<meta property="og:title" content="Billete · presupuesto proyectado">
 <meta property="og:description" content="Proyecta ingresos, gastos, deudas y ahorro. Instalable, sin conexión, privado.">
+<meta property="og:locale" content="es_CO">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://fsoftt.github.io/billete/">
 <meta property="og:image" content="https://fsoftt.github.io/billete/assets/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://fsoftt.github.io/billete/">
+<link rel="alternate" hreflang="es" href="https://fsoftt.github.io/billete/"><link rel="alternate" hreflang="en" href="https://fsoftt.github.io/billete/en/"><link rel="alternate" hreflang="pt" href="https://fsoftt.github.io/billete/pt/"><link rel="alternate" hreflang="x-default" href="https://fsoftt.github.io/billete/">
 <link rel="icon" href="app/icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="app/icons/icon-192.png">
 <style>
@@ -43,7 +45,7 @@ nav.top ul a:hover{color:var(--ink)}
 .btn:hover{transform:translateY(-1px)}
 .btn.primary{background:var(--brand);color:var(--on-brand);border-color:var(--brand);box-shadow:0 8px 24px -8px var(--brand)}
 nav.top .btn{padding:8px 18px;min-height:40px;margin-left:8px}
-@media (max-width:760px){nav.top ul{display:none}nav.top .btn{margin-left:auto}}
+@media (max-width:760px){nav.top ul{display:none}}
 /* hero */
 .hero{padding:56px 0 24px;position:relative;overflow-x:clip;isolation:isolate}
 .hero::before{content:"";position:absolute;inset:-120px -10% auto auto;width:640px;height:640px;background:radial-gradient(closest-side,color-mix(in srgb,var(--brand-2) 28%,transparent),transparent);z-index:-1}
@@ -102,18 +104,24 @@ details p{margin:0 0 14px;color:var(--muted)}
 footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);font-size:.9rem}
 footer .wrap{display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between}
 footer a{text-decoration:underline;text-underline-offset:3px}
+.langs{display:flex;gap:2px;border:1px solid var(--line);border-radius:99px;padding:2px;margin-left:8px;background:var(--card)}
+.langs a{padding:4px 10px;border-radius:99px;font-size:.8rem;font-weight:700;text-decoration:none;color:var(--muted);min-height:28px;display:inline-flex;align-items:center}
+.langs a[aria-current]{background:var(--brand);color:var(--on-brand)}
+.note{color:var(--muted);font-size:.85rem;margin:10px 0 0}
+@media (max-width:760px){nav.top .langs{margin-left:auto}nav.top .btn{margin-left:8px}}
 </style>
 </head>
 <body>
 <nav class="top" aria-label="Principal">
   <div class="wrap">
-    <a class="logo" href="./"><img src="app/icons/icon-192.png" alt="" width="30" height="30">Billete</a>
+    <a class="logo" href=""><img src="app/icons/icon-192.png" alt="" width="30" height="30">Billete</a>
     <ul>
       <li><a href="#funciones">Funciones</a></li>
       <li><a href="#privacidad">Privacidad</a></li>
       <li><a href="#empezar">Cómo empezar</a></li>
       <li><a href="#instalar">Instalar</a></li>
     </ul>
+    <div class="langs" role="group" aria-label="Language"><a href="./" hreflang="es" lang="es" aria-current="true">ES</a><a href="en/" hreflang="en" lang="en">EN</a><a href="pt/" hreflang="pt" lang="pt">PT</a></div>
     <a class="btn primary" href="app/">Abrir app</a>
   </div>
 </nav>
@@ -122,7 +130,7 @@ footer a{text-decoration:underline;text-underline-offset:3px}
   <div class="wrap">
     <div>
       <span class="eyebrow">Presupuesto personal · PWA</span>
-      <h1>Tu plata a <em>dos años</em>, mes a mes.</h1>
+      <h1>Tu plata, <em>proyectada</em> mes a mes.</h1>
       <p class="lead">Proyecta ingresos, gastos, deudas y ahorro, y mira desde hoy qué meses quedan en rojo, cuándo terminas de pagar y qué pasa si cambias algo.</p>
       <div class="cta">
         <a class="btn primary" href="app/">Abrir Billete →</a>
@@ -142,7 +150,7 @@ footer a{text-decoration:underline;text-underline-offset:3px}
     <h2>Lo que hacía tu Excel, pero en el bolsillo.</h2>
     <p class="sub">Pensada para quien lleva su presupuesto en una hoja de cálculo y quiere algo más cómodo, sin perder el control de las cifras.</p>
     <div class="features">
-      <article class="feat"><div class="ic" aria-hidden="true">📅</div><h3>Proyección a 24 meses</h3><p>Una grilla editable de ingresos, gastos y ahorro. Cambia un valor y aplícalo a un mes, a los siguientes o a un rango.</p></article>
+      <article class="feat"><div class="ic" aria-hidden="true">📅</div><h3>Proyecta el tiempo que quieras</h3><p>Elige cuántos meses ver, de unos pocos a diez años. Una grilla editable de ingresos, gastos y ahorro: cambia un valor y aplícalo a un mes, a los siguientes o a un rango.</p></article>
       <article class="feat"><div class="ic" aria-hidden="true">🚦</div><h3>Alertas a tiempo</h3><p>Te marca los meses en rojo o muy ajustados y las deudas que no bajan porque les falta un abono.</p></article>
       <article class="feat"><div class="ic" aria-hidden="true">📉</div><h3>Deudas con fecha final</h3><p>Saldo, avance y el mes exacto en que termina de pagarse cada deuda.</p></article>
       <article class="feat"><div class="ic" aria-hidden="true">🧪</div><h3>Escenarios</h3><p>¿Y si abono más a la tarjeta? ¿Y si me suben el sueldo? ¿Y si termina el contrato? Compara contra tu plan sin tocar tus datos.</p></article>
@@ -221,9 +229,10 @@ footer a{text-decoration:underline;text-underline-offset:3px}
 
 <section class="final">
   <div class="wrap">
-    <h2>Empieza hoy, mira dos años adelante.</h2>
+    <h2>Empieza hoy y mira lo que viene.</h2>
     <p class="sub" style="margin-inline:auto">Gratis, sin cuenta y en menos de un minuto.</p>
     <div class="cta"><a class="btn primary" href="app/">Abrir Billete →</a></div>
+    <p class="note">La app está en español.</p>
   </div>
 </section>
 

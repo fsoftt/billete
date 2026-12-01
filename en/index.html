@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Billete · your projected budget, on your phone</title>
+<meta name="description" content="Billete projects your income, expenses, debts and savings month by month for as long as you choose. It installs as an app, works offline and your data never leaves your device.">
+<meta name="theme-color" content="#0f766e">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="Billete · projected budget">
+<meta property="og:description" content="Project income, expenses, debts and savings. Installable, offline, private.">
+<meta property="og:locale" content="en_US">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fsoftt.github.io/billete/en/">
+<meta property="og:image" content="https://fsoftt.github.io/billete/assets/og-en.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://fsoftt.github.io/billete/en/">
+<link rel="alternate" hreflang="es" href="https://fsoftt.github.io/billete/"><link rel="alternate" hreflang="en" href="https://fsoftt.github.io/billete/en/"><link rel="alternate" hreflang="pt" href="https://fsoftt.github.io/billete/pt/"><link rel="alternate" hreflang="x-default" href="https://fsoftt.github.io/billete/">
+<link rel="icon" href="../app/icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../app/icons/icon-192.png">
+<style>
+:root{
+  --bg:#f6f7f5;--card:#fff;--ink:#12201e;--muted:#566663;--line:#dde4e1;--soft:#e6f1ee;
+  --brand:#0f766e;--brand-2:#14b8a6;--on-brand:#fff;--warn:#b45309;--max:1080px;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0d1413;--card:#151e1d;--ink:#e9f0ee;--muted:#9fb3ae;--line:#26332f;--soft:#182826;--brand:#2dd4bf;--brand-2:#0f766e;--on-brand:#04211e}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
+a{color:inherit}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+:focus-visible{outline:3px solid var(--brand);outline-offset:3px;border-radius:6px}
+/* nav */
+nav.top{position:sticky;top:0;z-index:20;backdrop-filter:saturate(1.4) blur(14px);background:color-mix(in srgb,var(--bg) 82%,transparent);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;align-items:center;gap:20px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.15rem;letter-spacing:-.02em;text-decoration:none}
+.logo img{width:30px;height:30px;border-radius:8px}
+nav.top ul{display:flex;gap:22px;list-style:none;margin:0 0 0 auto;padding:0}
+nav.top ul a{text-decoration:none;color:var(--muted);font-size:.95rem}
+nav.top ul a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;font-weight:700;text-decoration:none;border:1px solid var(--line);background:var(--card);min-height:48px;transition:transform .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn.primary{background:var(--brand);color:var(--on-brand);border-color:var(--brand);box-shadow:0 8px 24px -8px var(--brand)}
+nav.top .btn{padding:8px 18px;min-height:40px;margin-left:8px}
+@media (max-width:760px){nav.top ul{display:none}}
+/* hero */
+.hero{padding:56px 0 24px;position:relative;overflow-x:clip;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:-120px -10% auto auto;width:640px;height:640px;background:radial-gradient(closest-side,color-mix(in srgb,var(--brand-2) 28%,transparent),transparent);z-index:-1}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.eyebrow{display:inline-block;font-size:.82rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--brand);background:var(--soft);padding:5px 12px;border-radius:99px}
+h1{font-size:clamp(2.2rem,5.4vw,3.7rem);line-height:1.05;letter-spacing:-.035em;margin:16px 0}
+h1 em{font-style:normal;color:var(--brand)}
+.lead{font-size:1.15rem;color:var(--muted);max-width:34em;margin:0 0 26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 0;padding:0;list-style:none}
+.chips li{font-size:.85rem;color:var(--muted);border:1px solid var(--line);padding:4px 12px;border-radius:99px;background:var(--card)}
+.phone{position:relative;width:min(300px,78vw);margin:0 auto;border-radius:38px;padding:10px;background:#0b1211;box-shadow:0 40px 80px -30px rgba(7,40,36,.55),0 0 0 1px rgba(255,255,255,.08) inset}
+.phone img{display:block;width:100%;height:auto;border-radius:29px;aspect-ratio:390/780;object-fit:cover;object-position:top}
+.phone.tilt{transform:rotate(3deg)}
+@media (max-width:860px){.hero .wrap{grid-template-columns:1fr}.hero{padding-top:36px}.phone.tilt{transform:none}}
+/* secciones */
+section{padding:72px 0}
+h2{font-size:clamp(1.7rem,3.6vw,2.4rem);line-height:1.12;letter-spacing:-.03em;margin:12px 0 10px}
+.sub{color:var(--muted);max-width:40em;margin:0 0 34px;font-size:1.05rem}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media (max-width:860px){.features{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.features{grid-template-columns:1fr}}
+.feat{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}
+.feat .ic{width:42px;height:42px;border-radius:12px;background:var(--soft);display:grid;place-items:center;font-size:1.3rem;margin-bottom:12px}
+.feat h3{margin:0 0 6px;font-size:1.05rem;letter-spacing:-.01em}
+.feat p{margin:0;color:var(--muted);font-size:.95rem}
+/* galería */
+.gallery{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 20px 28px;margin:0 -20px;-webkit-overflow-scrolling:touch}
+.shot{flex:0 0 auto;width:min(270px,72vw);scroll-snap-align:center;text-align:center}
+.shot .phone{width:100%}
+.shot figcaption{margin-top:14px;font-weight:700}
+.shot figcaption span{display:block;font-weight:400;color:var(--muted);font-size:.9rem}
+/* privacidad */
+.band{background:var(--soft);border-block:1px solid var(--line)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+@media (max-width:860px){.two{grid-template-columns:1fr}}
+.checks{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.checks li{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.checks b{color:var(--brand)}
+/* pasos */
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;list-style:none;padding:0;margin:0}
+@media (max-width:760px){.steps{grid-template-columns:1fr}}
+.steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--brand);color:var(--on-brand);font-weight:800;margin-bottom:12px}
+.steps h3{margin:0 0 4px}.steps p{margin:0;color:var(--muted);font-size:.95rem}
+/* instalar + faq */
+.install{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media (max-width:760px){.install{grid-template-columns:1fr}}
+.install div{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px}
+.install h3{margin:0 0 6px;font-size:1rem}.install p{margin:0;color:var(--muted);font-size:.93rem}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 18px;margin:10px 0}
+summary{cursor:pointer;font-weight:700;padding:12px 0;min-height:44px}
+details p{margin:0 0 14px;color:var(--muted)}
+.final{text-align:center;padding:84px 0}
+.final .cta{justify-content:center}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);font-size:.9rem}
+footer .wrap{display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between}
+footer a{text-decoration:underline;text-underline-offset:3px}
+.langs{display:flex;gap:2px;border:1px solid var(--line);border-radius:99px;padding:2px;margin-left:8px;background:var(--card)}
+.langs a{padding:4px 10px;border-radius:99px;font-size:.8rem;font-weight:700;text-decoration:none;color:var(--muted);min-height:28px;display:inline-flex;align-items:center}
+.langs a[aria-current]{background:var(--brand);color:var(--on-brand)}
+.note{color:var(--muted);font-size:.85rem;margin:10px 0 0}
+@media (max-width:760px){nav.top .langs{margin-left:auto}nav.top .btn{margin-left:8px}}
+</style>
+</head>
+<body>
+<nav class="top" aria-label="Main">
+  <div class="wrap">
+    <a class="logo" href="../en/"><img src="../app/icons/icon-192.png" alt="" width="30" height="30">Billete</a>
+    <ul>
+      <li><a href="#funciones">Features</a></li>
+      <li><a href="#privacidad">Privacy</a></li>
+      <li><a href="#empezar">Get started</a></li>
+      <li><a href="#instalar">Install</a></li>
+    </ul>
+    <div class="langs" role="group" aria-label="Language"><a href="../" hreflang="es" lang="es">ES</a><a href="../en/" hreflang="en" lang="en" aria-current="true">EN</a><a href="../pt/" hreflang="pt" lang="pt">PT</a></div>
+    <a class="btn primary" href="../app/">Open app</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Personal budget · PWA</span>
+      <h1>Your money, <em>projected</em> month by month.</h1>
+      <p class="lead">Project income, expenses, debts and savings, and see today which months go negative, when you finish paying and what happens if you change something.</p>
+      <div class="cta">
+        <a class="btn primary" href="../app/">Open Billete →</a>
+        <a class="btn" href="#instalar">Install it on your phone</a>
+      </div>
+      <ul class="chips" aria-label="Highlights">
+        <li>No account</li><li>Works offline</li><li>Data stays on your device</li><li>Free and open source</li>
+      </ul>
+    </div>
+    <div><div class="phone tilt"><img src="../assets/shot-resumen.webp" alt="Billete summary screen with savings, debt, free per month and a bar chart" width="780" height="1560" fetchpriority="high"></div></div>
+  </div>
+</header>
+
+<section id="funciones">
+  <div class="wrap">
+    <span class="eyebrow">Features</span>
+    <h2>What your spreadsheet did, but in your pocket.</h2>
+    <p class="sub">Built for people who keep their budget in a spreadsheet and want something more comfortable, without losing control of the numbers.</p>
+    <div class="features">
+      <article class="feat"><div class="ic" aria-hidden="true">📅</div><h3>Project as far as you want</h3><p>Choose how many months to see, from a few up to ten years. An editable grid of income, expenses and savings: change a value and apply it to one month, the following ones or a range.</p></article>
+      <article class="feat"><div class="ic" aria-hidden="true">🚦</div><h3>Early warnings</h3><p>Flags months that go negative or are very tight, and debts that never go down because a payment is missing.</p></article>
+      <article class="feat"><div class="ic" aria-hidden="true">📉</div><h3>Debts with an end date</h3><p>Balance, progress and the exact month each debt is paid off.</p></article>
+      <article class="feat"><div class="ic" aria-hidden="true">🧪</div><h3>Scenarios</h3><p>What if I pay more on the card? What if I get a raise? What if my contract ends? Compare against your plan without touching your data.</p></article>
+      <article class="feat"><div class="ic" aria-hidden="true">🧾</div><h3>Benefits and severance</h3><p>Accrued cesantías, interest, vacation and prima, and what you would receive if the contract ended.</p></article>
+      <article class="feat"><div class="ic" aria-hidden="true">📥</div><h3>Import your Excel</h3><p>Load your budget .xlsx file; it is read in your browser and never uploaded to a server.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="galeria">
+  <div class="wrap">
+    <span class="eyebrow">A quick look</span>
+    <h2 id="galeria">Made to use with one hand.</h2>
+  </div>
+  <div class="wrap">
+    <div class="gallery" role="list" tabindex="0" aria-label="Screenshots">
+      <figure class="shot" role="listitem"><div class="phone"><img src="../assets/shot-graficas.webp" alt="Charts of free balance per month and of savings versus debt" width="780" height="1560" loading="lazy"></div><figcaption>Charts<span>How your savings and debt evolve</span></figcaption></figure>
+      <figure class="shot" role="listitem"><div class="phone"><img src="../assets/shot-presupuesto.webp" alt="Editable monthly budget grid" width="780" height="1560" loading="lazy"></div><figcaption>Budget<span>Tap a cell to edit it</span></figcaption></figure>
+      <figure class="shot" role="listitem"><div class="phone"><img src="../assets/shot-deudas.webp" alt="Debt cards with a progress bar and payoff date" width="780" height="1560" loading="lazy"></div><figcaption>Debts<span>Progress and the date you finish</span></figcaption></figure>
+      <figure class="shot" role="listitem"><div class="phone"><img src="../assets/shot-simular.webp" alt="Comparison between the current plan and a scenario with an extra payment" width="780" height="1560" loading="lazy"></div><figcaption>Simulate<span>Current plan vs. scenario</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="privacidad">
+  <div class="wrap two">
+    <div>
+      <span class="eyebrow">Privacy</span>
+      <h2>Your numbers never leave your phone.</h2>
+      <p class="sub" style="margin-bottom:0">Billete has no server and no accounts. Everything is stored in your browser and you can export or delete it whenever you want.</p>
+    </div>
+    <ul class="checks">
+      <li><b>✓</b><span><strong>No sign-up.</strong> It never asks for an email, phone or password.</span></li>
+      <li><b>✓</b><span><strong>No tracking.</strong> No analytics and no ads.</span></li>
+      <li><b>✓</b><span><strong>Your backup, your control.</strong> Export a .json copy and restore it on another device.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="empezar" class="band">
+  <div class="wrap">
+    <span class="eyebrow">Get started</span>
+    <h2>Ready in three steps.</h2>
+    <p class="sub">The first time you will see sample data so you can explore freely.</p>
+    <ol class="steps">
+      <li><h3>Import your Excel</h3><p>In Settings, load your .xlsx. Billete detects income, expenses, debts and benefits.</p></li>
+      <li><h3>Review and adjust</h3><p>Confirm the first month, salary and deductions. Edit anything you need from the grid.</p></li>
+      <li><h3>Simulate and decide</h3><p>Try extra payments or salary changes and see when you finish paying.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="instalar">
+  <div class="wrap">
+    <span class="eyebrow">Install</span>
+    <h2>Use it like any other app.</h2>
+    <p class="sub">It installs from the browser, takes very little space and opens offline.</p>
+    <div class="install">
+      <div><h3>Android · Chrome</h3><p>Open the app, tap the ⋮ menu and choose “Install app”.</p></div>
+      <div><h3>iPhone · Safari</h3><p>Tap Share and then “Add to Home Screen”.</p></div>
+      <div><h3>Computer</h3><p>In Chrome or Edge, use the install icon in the address bar.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap" style="max-width:760px">
+    <span class="eyebrow">FAQ</span>
+    <h2>Frequently asked questions</h2>
+    <details><summary>Are the figures in pesos or in thousands?</summary><p>In thousands of pesos, like the original spreadsheet: 1,000 means 1,000,000. That way the tables fit on a phone.</p></details>
+    <details><summary>What happens if I clear my browser data?</summary><p>It is lost, because it lives only on your device. That is why it is worth exporting a .json copy from Settings now and then.</p></details>
+    <details><summary>Can I use it on my phone and computer at the same time?</summary><p>Yes, but each device keeps its own data. To move it, export the copy on one and import it on the other.</p></details>
+    <details><summary>Is my Excel file uploaded anywhere?</summary><p>No. It is read inside your browser and never leaves your device.</p></details>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2>Start today and see what is ahead.</h2>
+    <p class="sub" style="margin-inline:auto">Free, no account and in under a minute.</p>
+    <div class="cta"><a class="btn primary" href="../app/">Open Billete →</a></div>
+    <p class="note">The app is in Spanish.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© Billete · made by <a href="https://fsoftt.github.io/">fsoftt</a></span>
+    <span><a href="https://fsoftt.github.io/#projects">More projects</a> · <a href="https://github.com/fsoftt/billete">Code on GitHub</a></span>
+  </div>
+</footer>
+</body>
+</html>
