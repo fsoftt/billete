@@ -246,7 +246,7 @@ function viewAjustes() {
 // ---------- render ----------
 function render() {
   const res = compute(data);
-  $('#sub').textContent = `${lab(0, false)} → ${lab(S().months - 1, false)} · miles de $`;
+  $('#sub').textContent = `${lab(0)} → ${lab(S().months - 1)} · miles de $`;
   document.querySelectorAll('#tabs button').forEach(b => { if (b.dataset.tab === tab) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
   const v = $('#view'); const scroll = window.scrollY;
   const views = { resumen: () => viewResumen(res), presupuesto: () => viewPresupuesto(res), deudas: () => viewDeudas(res), simular: viewSimular, ajustes: viewAjustes };

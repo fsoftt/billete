@@ -75,6 +75,9 @@ dialog h3{margin:0 0 4px}
 #toast.show{opacity:1;transform:translateX(-50%)}
 details summary{cursor:pointer;color:var(--brand);padding:6px 0}
 table.mini{width:100%;border-collapse:collapse;font-size:.88rem}
-table.mini td{padding:4px 0;border-bottom:1px solid var(--line)}
+table.mini td{padding:6px 4px;white-space:nowrap;border-bottom:1px solid var(--line)}
 table.mini td:last-child{text-align:right;font-variant-numeric:tabular-nums}
 .banner{background:var(--soft);border:1px dashed var(--brand);border-radius:12px;padding:10px 12px;margin:10px 0;font-size:.9rem}
+
+#sub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+table.mini td:first-child{white-space:normal}

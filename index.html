@@ -2,27 +2,236 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Billete · tu presupuesto a dos años, en el celular</title>
+<meta name="description" content="Billete proyecta tus ingresos, gastos, deudas y ahorro mes a mes durante dos años. Se instala como app, funciona sin conexión y tus datos no salen de tu dispositivo.">
 <meta name="theme-color" content="#0f766e">
 <meta name="color-scheme" content="light dark">
-<title>Billete · presupuesto a dos años</title>
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icons/icon-192.png">
-<link rel="stylesheet" href="styles.css">
+<meta property="og:title" content="Billete · presupuesto a dos años">
+<meta property="og:description" content="Proyecta ingresos, gastos, deudas y ahorro. Instalable, sin conexión, privado.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fsoftt.github.io/billete/">
+<meta property="og:image" content="https://fsoftt.github.io/billete/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://fsoftt.github.io/billete/">
+<link rel="icon" href="app/icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="app/icons/icon-192.png">
+<style>
+:root{
+  --bg:#f6f7f5;--card:#fff;--ink:#12201e;--muted:#566663;--line:#dde4e1;--soft:#e6f1ee;
+  --brand:#0f766e;--brand-2:#14b8a6;--on-brand:#fff;--warn:#b45309;--max:1080px;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0d1413;--card:#151e1d;--ink:#e9f0ee;--muted:#9fb3ae;--line:#26332f;--soft:#182826;--brand:#2dd4bf;--brand-2:#0f766e;--on-brand:#04211e}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
+a{color:inherit}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+:focus-visible{outline:3px solid var(--brand);outline-offset:3px;border-radius:6px}
+/* nav */
+nav.top{position:sticky;top:0;z-index:20;backdrop-filter:saturate(1.4) blur(14px);background:color-mix(in srgb,var(--bg) 82%,transparent);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;align-items:center;gap:20px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.15rem;letter-spacing:-.02em;text-decoration:none}
+.logo img{width:30px;height:30px;border-radius:8px}
+nav.top ul{display:flex;gap:22px;list-style:none;margin:0 0 0 auto;padding:0}
+nav.top ul a{text-decoration:none;color:var(--muted);font-size:.95rem}
+nav.top ul a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;font-weight:700;text-decoration:none;border:1px solid var(--line);background:var(--card);min-height:48px;transition:transform .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn.primary{background:var(--brand);color:var(--on-brand);border-color:var(--brand);box-shadow:0 8px 24px -8px var(--brand)}
+nav.top .btn{padding:8px 18px;min-height:40px;margin-left:8px}
+@media (max-width:760px){nav.top ul{display:none}nav.top .btn{margin-left:auto}}
+/* hero */
+.hero{padding:56px 0 24px;position:relative;overflow-x:clip;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:-120px -10% auto auto;width:640px;height:640px;background:radial-gradient(closest-side,color-mix(in srgb,var(--brand-2) 28%,transparent),transparent);z-index:-1}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.eyebrow{display:inline-block;font-size:.82rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--brand);background:var(--soft);padding:5px 12px;border-radius:99px}
+h1{font-size:clamp(2.2rem,5.4vw,3.7rem);line-height:1.05;letter-spacing:-.035em;margin:16px 0}
+h1 em{font-style:normal;color:var(--brand)}
+.lead{font-size:1.15rem;color:var(--muted);max-width:34em;margin:0 0 26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 0;padding:0;list-style:none}
+.chips li{font-size:.85rem;color:var(--muted);border:1px solid var(--line);padding:4px 12px;border-radius:99px;background:var(--card)}
+.phone{position:relative;width:min(300px,78vw);margin:0 auto;border-radius:38px;padding:10px;background:#0b1211;box-shadow:0 40px 80px -30px rgba(7,40,36,.55),0 0 0 1px rgba(255,255,255,.08) inset}
+.phone img{display:block;width:100%;height:auto;border-radius:29px;aspect-ratio:390/780;object-fit:cover;object-position:top}
+.phone.tilt{transform:rotate(3deg)}
+@media (max-width:860px){.hero .wrap{grid-template-columns:1fr}.hero{padding-top:36px}.phone.tilt{transform:none}}
+/* secciones */
+section{padding:72px 0}
+h2{font-size:clamp(1.7rem,3.6vw,2.4rem);line-height:1.12;letter-spacing:-.03em;margin:12px 0 10px}
+.sub{color:var(--muted);max-width:40em;margin:0 0 34px;font-size:1.05rem}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media (max-width:860px){.features{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.features{grid-template-columns:1fr}}
+.feat{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}
+.feat .ic{width:42px;height:42px;border-radius:12px;background:var(--soft);display:grid;place-items:center;font-size:1.3rem;margin-bottom:12px}
+.feat h3{margin:0 0 6px;font-size:1.05rem;letter-spacing:-.01em}
+.feat p{margin:0;color:var(--muted);font-size:.95rem}
+/* galería */
+.gallery{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 20px 28px;margin:0 -20px;-webkit-overflow-scrolling:touch}
+.shot{flex:0 0 auto;width:min(270px,72vw);scroll-snap-align:center;text-align:center}
+.shot .phone{width:100%}
+.shot figcaption{margin-top:14px;font-weight:700}
+.shot figcaption span{display:block;font-weight:400;color:var(--muted);font-size:.9rem}
+/* privacidad */
+.band{background:var(--soft);border-block:1px solid var(--line)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+@media (max-width:860px){.two{grid-template-columns:1fr}}
+.checks{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.checks li{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.checks b{color:var(--brand)}
+/* pasos */
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;list-style:none;padding:0;margin:0}
+@media (max-width:760px){.steps{grid-template-columns:1fr}}
+.steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--brand);color:var(--on-brand);font-weight:800;margin-bottom:12px}
+.steps h3{margin:0 0 4px}.steps p{margin:0;color:var(--muted);font-size:.95rem}
+/* instalar + faq */
+.install{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media (max-width:760px){.install{grid-template-columns:1fr}}
+.install div{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px}
+.install h3{margin:0 0 6px;font-size:1rem}.install p{margin:0;color:var(--muted);font-size:.93rem}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 18px;margin:10px 0}
+summary{cursor:pointer;font-weight:700;padding:12px 0;min-height:44px}
+details p{margin:0 0 14px;color:var(--muted)}
+.final{text-align:center;padding:84px 0}
+.final .cta{justify-content:center}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);font-size:.9rem}
+footer .wrap{display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between}
+footer a{text-decoration:underline;text-underline-offset:3px}
+</style>
 </head>
 <body>
-<header class="top"><h1>Billete</h1><span id="sub" class="muted"></span></header>
-<main id="view" tabindex="-1"></main>
-<nav class="tabs" id="tabs" aria-label="Secciones">
-  <button data-tab="resumen">Resumen</button>
-  <button data-tab="presupuesto">Presupuesto</button>
-  <button data-tab="deudas">Deudas</button>
-  <button data-tab="simular">Simular</button>
-  <button data-tab="ajustes">Ajustes</button>
+<nav class="top" aria-label="Principal">
+  <div class="wrap">
+    <a class="logo" href="./"><img src="app/icons/icon-192.png" alt="" width="30" height="30">Billete</a>
+    <ul>
+      <li><a href="#funciones">Funciones</a></li>
+      <li><a href="#privacidad">Privacidad</a></li>
+      <li><a href="#empezar">Cómo empezar</a></li>
+      <li><a href="#instalar">Instalar</a></li>
+    </ul>
+    <a class="btn primary" href="app/">Abrir app</a>
+  </div>
 </nav>
-<dialog id="dlg"></dialog>
-<div id="toast" role="status" aria-live="polite"></div>
-<script type="module" src="app.js"></script>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Presupuesto personal · PWA</span>
+      <h1>Tu plata a <em>dos años</em>, mes a mes.</h1>
+      <p class="lead">Proyecta ingresos, gastos, deudas y ahorro, y mira desde hoy qué meses quedan en rojo, cuándo terminas de pagar y qué pasa si cambias algo.</p>
+      <div class="cta">
+        <a class="btn primary" href="app/">Abrir Billete →</a>
+        <a class="btn" href="#instalar">Instalarla en el celular</a>
+      </div>
+      <ul class="chips" aria-label="Características">
+        <li>Sin cuenta</li><li>Funciona sin conexión</li><li>Datos solo en tu dispositivo</li><li>Gratis y de código abierto</li>
+      </ul>
+    </div>
+    <div><div class="phone tilt"><img src="assets/shot-resumen.webp" alt="Pantalla de resumen de Billete con ahorro, deuda, libre por mes y gráfica de barras" width="780" height="1560" fetchpriority="high"></div></div>
+  </div>
+</header>
+
+<section id="funciones">
+  <div class="wrap">
+    <span class="eyebrow">Funciones</span>
+    <h2>Lo que hacía tu Excel, pero en el bolsillo.</h2>
+    <p class="sub">Pensada para quien lleva su presupuesto en una hoja de cálculo y quiere algo más cómodo, sin perder el control de las cifras.</p>
+    <div class="features">
+      <article class="feat"><div class="ic" aria-hidden="true">📅</div><h3>Proyección a 24 meses</h3><p>Una grilla editable de ingresos, gastos y ahorro. Cambia un valor y aplícalo a un mes, a los siguientes o a un rango.</p></article>
+      <article class="feat"><div class="ic" aria-hidden="true">🚦</div><h3>Alertas a tiempo</h3><p>Te marca los meses en rojo o muy ajustados y las deudas que no bajan porque les falta un abono.</p></article>
+      <article class="feat"><div class="ic" aria-hidden="true">📉</div><h3>Deudas con fecha final</h3><p>Saldo, avance y el mes exacto en que termina de pagarse cada deuda.</p></article>
+      <article class="feat"><div class="ic" aria-hidden="true">🧪</div><h3>Escenarios</h3><p>¿Y si abono más a la tarjeta? ¿Y si me suben el sueldo? ¿Y si termina el contrato? Compara contra tu plan sin tocar tus datos.</p></article>
+      <article class="feat"><div class="ic" aria-hidden="true">🧾</div><h3>Prestaciones y liquidación</h3><p>Cesantías, intereses, vacaciones y prima acumulados, y cuánto recibirías si el contrato termina.</p></article>
+      <article class="feat"><div class="ic" aria-hidden="true">📥</div><h3>Importa tu Excel</h3><p>Carga tu archivo .xlsx de presupuesto; se lee en tu navegador y no se sube a ningún servidor.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="galeria">
+  <div class="wrap">
+    <span class="eyebrow">Un vistazo</span>
+    <h2 id="galeria">Hecha para usarse con una mano.</h2>
+  </div>
+  <div class="wrap">
+    <div class="gallery" role="list" tabindex="0" aria-label="Capturas de pantalla">
+      <figure class="shot" role="listitem"><div class="phone"><img src="assets/shot-graficas.webp" alt="Gráficas de saldo libre por mes y de ahorro frente a deuda" width="780" height="1560" loading="lazy"></div><figcaption>Gráficas<span>Cómo evolucionan tu ahorro y tu deuda</span></figcaption></figure>
+      <figure class="shot" role="listitem"><div class="phone"><img src="assets/shot-presupuesto.webp" alt="Grilla de presupuesto mensual editable" width="780" height="1560" loading="lazy"></div><figcaption>Presupuesto<span>Toca una celda para editarla</span></figcaption></figure>
+      <figure class="shot" role="listitem"><div class="phone"><img src="assets/shot-deudas.webp" alt="Tarjetas de deudas con barra de avance y fecha de pago" width="780" height="1560" loading="lazy"></div><figcaption>Deudas<span>Avance y fecha en que terminas</span></figcaption></figure>
+      <figure class="shot" role="listitem"><div class="phone"><img src="assets/shot-simular.webp" alt="Comparación entre el plan actual y un escenario con abono extra" width="780" height="1560" loading="lazy"></div><figcaption>Simular<span>Plan actual vs. escenario</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="privacidad">
+  <div class="wrap two">
+    <div>
+      <span class="eyebrow">Privacidad</span>
+      <h2>Tus cifras no salen de tu celular.</h2>
+      <p class="sub" style="margin-bottom:0">Billete no tiene servidor ni cuentas. Todo se guarda en tu navegador y lo puedes exportar o borrar cuando quieras.</p>
+    </div>
+    <ul class="checks">
+      <li><b>✓</b><span><strong>Sin registro.</strong> No pide correo, teléfono ni contraseña.</span></li>
+      <li><b>✓</b><span><strong>Sin rastreo.</strong> No hay analíticas ni anuncios.</span></li>
+      <li><b>✓</b><span><strong>Tu respaldo, tu control.</strong> Exporta una copia .json y restáurala en otro dispositivo.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="empezar" class="band">
+  <div class="wrap">
+    <span class="eyebrow">Cómo empezar</span>
+    <h2>Listo en tres pasos.</h2>
+    <p class="sub">La primera vez verás datos de ejemplo para que explores sin miedo.</p>
+    <ol class="steps">
+      <li><h3>Importa tu Excel</h3><p>En Ajustes, carga tu .xlsx. Billete detecta ingresos, gastos, deudas y prestaciones.</p></li>
+      <li><h3>Revisa y ajusta</h3><p>Confirma el primer mes, el sueldo y los descuentos. Edita lo que haga falta desde la grilla.</p></li>
+      <li><h3>Simula y decide</h3><p>Prueba abonos extra o cambios de sueldo y mira cuándo terminas de pagar.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="instalar">
+  <div class="wrap">
+    <span class="eyebrow">Instalar</span>
+    <h2>Úsala como una app más.</h2>
+    <p class="sub">Se instala desde el navegador, ocupa muy poco y abre sin conexión.</p>
+    <div class="install">
+      <div><h3>Android · Chrome</h3><p>Abre la app, toca el menú ⋮ y elige «Instalar app».</p></div>
+      <div><h3>iPhone · Safari</h3><p>Toca Compartir y luego «Añadir a pantalla de inicio».</p></div>
+      <div><h3>Computador</h3><p>En Chrome o Edge, usa el ícono de instalar en la barra de direcciones.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap" style="max-width:760px">
+    <span class="eyebrow">Preguntas</span>
+    <h2>Lo que suelen preguntar</h2>
+    <details><summary>¿Las cifras están en pesos o en miles?</summary><p>En miles de pesos, como en la hoja de cálculo original: $1.000 equivale a $1.000.000. Así las tablas caben en el celular.</p></details>
+    <details><summary>¿Qué pasa si borro los datos del navegador?</summary><p>Se pierden, porque viven solo en tu dispositivo. Por eso conviene exportar una copia .json de vez en cuando desde Ajustes.</p></details>
+    <details><summary>¿Puedo usarla en el celular y en el computador a la vez?</summary><p>Sí, pero cada dispositivo guarda sus propios datos. Para pasarlos de uno a otro, exporta la copia en uno e impórtala en el otro.</p></details>
+    <details><summary>¿Mi archivo de Excel se sube a algún lado?</summary><p>No. Se lee dentro de tu navegador y nunca sale de tu dispositivo.</p></details>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2>Empieza hoy, mira dos años adelante.</h2>
+    <p class="sub" style="margin-inline:auto">Gratis, sin cuenta y en menos de un minuto.</p>
+    <div class="cta"><a class="btn primary" href="app/">Abrir Billete →</a></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© Billete · hecho por <a href="https://fsoftt.github.io/">fsoftt</a></span>
+    <span><a href="https://fsoftt.github.io/#projects">Más proyectos</a> · <a href="https://github.com/fsoftt/billete">Código en GitHub</a></span>
+  </div>
+</footer>
 </body>
 </html>
